@@ -12,7 +12,7 @@ class RequestHandler {
         /**
          * @type {number}
          */
-        this.interval = options.requestsPerMinutes === 0 ? 0 : 60000 / options.requestPerMinutes;
+        this.interval = this.requestsPerMinutes === 0 ? 0 : 60000 / this.requestsPerMinutes;
         /**
          * @type {boolean}
          */

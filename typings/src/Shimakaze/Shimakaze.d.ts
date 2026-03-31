@@ -93,9 +93,9 @@ declare class Shimakaze extends Base {
     /**
      * @param {string} token
      * @param {ShimakazeOptions & TaihouOptions} options
-     * @param {import("axios").AxiosInstance} axios
+     * @param {{ [header: string]: string }} defaultHeaders - The default headers
      */
-    constructor(token: string, options: ShimakazeOptions & TaihouOptions, axios: import("axios").AxiosInstance);
+    constructor(token: string, options: ShimakazeOptions & TaihouOptions, defaultHeaders: { [header: string]: string });
     /**
      * The token given in the constructor of Taihou, formatted according to whether it is a wolke token or not
      * @type {string}

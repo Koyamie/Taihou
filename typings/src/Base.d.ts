@@ -12,9 +12,10 @@ declare class Base {
     });
     requestHandler: RequestHandler;
     /**
-     * @type {import("axios").AxiosInstance}
+     * The default headers to use for each request
+     * @type {{ [header: string]: string }}
      */
-    axios: import("axios").AxiosInstance;
+    defaultHeaders: { [header: string]: string };
     /**
      * @param {string} url - The URL
      * @param {any} options - The options
@@ -27,7 +28,7 @@ declare class Base {
      * @param {string} url - The URL
      * @param {string} method - The method
      * @param {any} options - The options
-     * @returns {Promise<import("axios").AxiosResponse<any>>} - The function created to execute the request
+     * @returns {Function} - The function created to execute the request
      * @memberof Base
      * @private
      */

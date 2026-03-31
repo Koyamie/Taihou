@@ -40,11 +40,11 @@ class Korra extends Base {
      * Creates an instance of Korra.
      * @param {string} token - The token
      * @param {TaihouOptions & KorraOptions} options - The options
-     * @param {import("axios").AxiosInstance} axios - The axios instance
+     * @param {{ [header: string]: string }} defaultHeaders - The default headers
      * @memberof Korra
      */
 
-    constructor(token, options, axios) {
+    constructor(token, options, defaultHeaders) {
         super(options);
         /**
          * The token given in the constructor of Taihou, formatted according to whether it is a wolke token or not
@@ -58,7 +58,7 @@ class Korra extends Base {
         this.options = options.korra || options.imageGeneration ? Object.assign({ ...options
         }, options.korra || options.imageGeneration) : options;
         this.options.requestsPerMinute = this.options.requestsPerMinute || constants.korra.requestsPerMinute;
-        this.axios = axios;
+        this.defaultHeaders = defaultHeaders;
         //As we heavily rely on this, ensure it is always bound to all methods regardless of the context
         this.getStatus = this.getStatus.bind(this);
         this.generateSimple = this.generateSimple.bind(this);
@@ -106,7 +106,7 @@ class Korra extends Base {
         options.params = this._addURLParams({
             type: type
         }, simpleOptions, options);
-        options.axios = {
+        options.requestOptions = {
             responseType: 'arraybuffer'
         };
         return this.requestHandler.queueRequest(this._formatRequest(`${options.baseURL}${constants.endpoints.GENERATE_SIMPLE}`, 'get', options), options)
@@ -133,7 +133,7 @@ class Korra extends Base {
             status: status,
             avatar: encodeURIComponent(avatar)
         }, [], options);
-        options.axios = {
+        options.requestOptions = {
             responseType: 'arraybuffer'
         };
         return this.requestHandler.queueRequest(this._formatRequest(`${options.baseURL}${constants.endpoints.GENERATE_DISCORD_STATUS}`, 'get', options), options)
@@ -157,7 +157,7 @@ class Korra extends Base {
         options.data = {
             "avatar": avatar
         };
-        options.axios = {
+        options.requestOptions = {
             responseType: 'arraybuffer'
         };
         return this.requestHandler.queueRequest(this._formatRequest(`${options.baseURL}${constants.endpoints.GENERATE_WAIFU_INSULT}`, 'post', options), options)
@@ -184,7 +184,7 @@ class Korra extends Base {
             targetOne: firstTarget,
             targetTwo: secondTarget
         };
-        options.axios = {
+        options.requestOptions = {
             responseType: 'arraybuffer'
         };
         return this.requestHandler.queueRequest(this._formatRequest(`${options.baseURL}${constants.endpoints.GENERATE_LOVE_SHIP}`, 'post', options), options)
@@ -207,7 +207,7 @@ class Korra extends Base {
         options = Object.assign({ ...this.options
         }, options);
         options.data = licenseOptions;
-        options.axios = {
+        options.requestOptions = {
             responseType: 'arraybuffer'
         };
         return this.requestHandler.queueRequest(this._formatRequest(`${options.baseURL}${constants.endpoints.GENERATE_LICENSE}`, 'post', options), options)

@@ -4,7 +4,6 @@ const Base = require('../Base');
 const constants = require('../constants');
 /**
  * @typedef {import('../../index.js').TaihouOptions} TaihouOptions
- * @typedef {import('axios').AxiosInstance} Axios
  */
 
 /**
@@ -80,9 +79,9 @@ class Toph extends Base {
     /**
      * @param {string} token - The token
      * @param {TaihouOptions & TophOptions} options - The options for this instance
-     * @param {Axios} axios - The axios instance
+     * @param {{ [header: string]: string }} defaultHeaders - The default headers
      */
-    constructor(token, options, axios) {
+    constructor(token, options, defaultHeaders) {
         super(options);
         /**
          * The token given in the constructor of Taihou, formatted according to whether it is a wolke token or not
@@ -96,7 +95,7 @@ class Toph extends Base {
         this.options = options.toph || options.images ? Object.assign({ ...options
         }, options.toph || options.images) : options;
         this.options.requestsPerMinute = this.options.requestsPerMinute || constants.toph.requestsPerMinute;
-        this.axios = axios;
+        this.defaultHeaders = defaultHeaders;
         //As we heavily rely on this, ensure it is always bound to all methods regardless of the context
         this.getStatus = this.getStatus.bind(this);
         this.uploadImage = this.uploadImage.bind(this);
@@ -123,7 +122,7 @@ class Toph extends Base {
             options = Object.assign({ ...this.options
             }, options);
             return this._status(`${options.baseURL}${constants.endpoints.GET_TOPH_STATUS}`, options)
-                .then(res => res.request.res.statusCode === 200 ? true : false)
+                .then(res => res.status === 200 ? true : false)
                 .catch(() => false);
 
     }

@@ -112,9 +112,9 @@ class Shimakaze extends Base {
     /**
      * @param {string} token
      * @param {ShimakazeOptions & TaihouOptions} options
-     * @param {import("axios").AxiosInstance} axios
+     * @param {{ [header: string]: string }} defaultHeaders - The default headers
      */
-    constructor(token, options, axios) {
+    constructor(token, options, defaultHeaders) {
         super(options);
         /**
          * The token given in the constructor of Taihou, formatted according to whether it is a wolke token or not
@@ -127,7 +127,7 @@ class Shimakaze extends Base {
          */
         this.options = options.shimakaze || options.images ? Object.assign({ ...options }, options.shimakaze || options.images) : options;
         this.options.requestsPerMinute = this.options.requestsPerMinute || constants.shimakaze.requestsPerMinute;
-        this.axios = axios;
+        this.defaultHeaders = defaultHeaders;
         this.getStatus = this.getStatus.bind(this);
         this.getUserReputation = this.getUserReputation.bind(this);
         this.giveReputation = this.giveReputation.bind(this);

@@ -1,7 +1,6 @@
 export = Toph;
 /**
  * @typedef {import('../../index.js').TaihouOptions} TaihouOptions
- * @typedef {import('axios').AxiosInstance} Axios
  */
 /**
  * @typedef {Object} TophOptions
@@ -69,9 +68,9 @@ declare class Toph extends Base {
     /**
      * @param {string} token - The token
      * @param {TaihouOptions & TophOptions} options - The options for this instance
-     * @param {Axios} axios - The axios instance
+     * @param {{ [header: string]: string }} defaultHeaders - The default headers
      */
-    constructor(token: string, options: TaihouOptions & TophOptions, axios: Axios);
+    constructor(token: string, options: TaihouOptions & TophOptions, defaultHeaders: { [header: string]: string });
     /**
      * The token given in the constructor of Taihou, formatted according to whether it is a wolke token or not
      * @type {string}
@@ -206,7 +205,7 @@ declare class Toph extends Base {
     deleteImage(id: string, options?: TophOptions): Promise<any>;
 }
 declare namespace Toph {
-    export { TaihouOptions, Axios, TophOptions, UploadOptions, ImageInfo, PreviewImageInfo, UploadResponse, ImageTypesResponse, ImageTagsResponse };
+    export { TaihouOptions, TophOptions, UploadOptions, ImageInfo, PreviewImageInfo, UploadResponse, ImageTypesResponse, ImageTagsResponse };
 }
 import Base = require("../Base");
 type TaihouOptions = import('../../index.js').TaihouOptions;
@@ -354,7 +353,6 @@ type ImageTagsResponse = {
      */
     tags: Array<string>;
 };
-type Axios = import('axios').AxiosInstance;
 type PreviewImageInfo = {
     /**
      * The direct URL to the image

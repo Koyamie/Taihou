@@ -42,9 +42,10 @@ declare class Taihou {
      */
     token: string;
     /**
-     * @type {import("axios").AxiosInstance}
+     * The default headers to use for each request
+     * @type {{ [header: string]: string }}
      */
-    axios: import("axios").AxiosInstance;
+    defaultHeaders: { [header: string]: string };
     /**
      * - The options for this Taihou instance
      * @type {TaihouOptions}

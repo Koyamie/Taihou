@@ -6,7 +6,6 @@ const Shimakaze = require('./src/Shimakaze/Shimakaze.js');
 const Tama = require('./src/Tama/Tama.js');
 const constants = require('./src/constants.js');
 
-const axios = require('axios');
 
 /**
  * @typedef {import('./src/Toph/Toph').TophOptions} TophOptions
@@ -60,16 +59,13 @@ class Taihou {
             console.warn('[Taihou] [WARN] - options.userAgent is optional but highly recommended, you should specify it');
         }
         /**
-         * @type {import("axios").AxiosInstance}
+         * The default headers to use for each request
+         * @type {{ [header: string]: string }}
          */
-        this.axios = axios.create({
-            headers: {
-                common: {
-                    'Authorization': this.token,
-                    'Content-Type': 'application/json'
-                }
-            }
-        });
+        this.defaultHeaders = {
+            'Authorization': this.token,
+            'Content-Type': 'application/json'
+        };
         /**
          * - The options for this Taihou instance
          * @type {TaihouOptions}
@@ -82,19 +78,19 @@ class Taihou {
         /**
          * The Toph class - gives access to toph methods
          */
-        this.toph = new Toph(token, this.options, this.axios);
+        this.toph = new Toph(token, this.options, this.defaultHeaders);
         /**
          * The Korra class - gives access to korra methods
          */
-        this.korra = new Korra(token, this.options, this.axios);
+        this.korra = new Korra(token, this.options, this.defaultHeaders);
         /**
          * The Shimakaze class - gives access to shimakaze methods
          */
-        this.shimakaze = new Shimakaze(token, this.options, this.axios);
+        this.shimakaze = new Shimakaze(token, this.options, this.defaultHeaders);
         /**
          * The Tama class - gives access to tama methods
          */
-        this.tama = new Tama(token, this.options, this.axios);
+        this.tama = new Tama(token, this.options, this.defaultHeaders);
         /**
          * - Equivalent for toph
          */

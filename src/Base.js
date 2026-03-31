@@ -13,9 +13,10 @@ class Base {
     constructor(options) {
         this.requestHandler = new RequestHandler(options);
         /**
-         * @type {import("axios").AxiosInstance}
+         * The default headers to use for each request
+         * @type {{ [header: string]: string }}
          */
-        this.axios;
+        this.defaultHeaders;
     }
 
     /**
@@ -33,28 +34,69 @@ class Base {
      * @param {string} url - The URL
      * @param {string} method - The method
      * @param {any} options - The options
-     * @returns {Promise<import("axios").AxiosResponse<any>>} - The function created to execute the request
+     * @returns {Function} - The function created to execute the request
      * @memberof Base
      * @private
      */
     _formatRequest(url, method, options) {
         return async() => {
-            const config = {
-                timeout: options.timeout,
-                data: ['post', 'put', 'patch', 'delete'].includes(method) ? options.data : undefined,
-                headers: options.headers ? { 'User-Agent': options.userAgent, ...options.headers } : { 'User-Agent': options.userAgent },
-                params: options.params
+            const headers = {
+                ...this.defaultHeaders,
+                'User-Agent': options.userAgent,
+                ...(options.headers || {})
             };
 
-            if (options.axios) {
-                Object.assign(config, options.axios);
+            let fetchUrl = url;
+            if (options.params) {
+                const searchParams = new URLSearchParams();
+                for (const [key, value] of Object.entries(options.params)) {
+                    if (value !== undefined && value !== null) {
+                        searchParams.append(key, String(value));
+                    }
+                }
+                const qs = searchParams.toString();
+                if (qs) {
+                    fetchUrl += `?${qs}`;
+                }
             }
 
-            return this.axios({
-                method,
-                url,
-                ...config
-            });
+            const fetchOptions = {
+                method: method.toUpperCase(),
+                headers,
+            };
+
+            if (['post', 'put', 'patch', 'delete'].includes(method) && options.data !== undefined) {
+                fetchOptions.body = JSON.stringify(options.data);
+            }
+
+            if (options.timeout) {
+                fetchOptions.signal = AbortSignal.timeout(options.timeout);
+            }
+
+            const responseType = options.requestOptions && options.requestOptions.responseType;
+
+            const response = await fetch(fetchUrl, fetchOptions);
+
+            if (!response.ok) {
+                const error = new Error(`Request failed with status ${response.status}`);
+                error.response = {
+                    status: response.status,
+                    data: await response.json().catch(() => null)
+                };
+                throw error;
+            }
+
+            let data;
+            if (responseType === 'arraybuffer') {
+                data = Buffer.from(await response.arrayBuffer());
+            } else {
+                data = await response.json();
+            }
+
+            return {
+                data,
+                status: response.status,
+            };
         };
     }
 

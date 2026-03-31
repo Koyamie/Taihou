@@ -30,10 +30,10 @@ declare class Korra extends Base {
      * Creates an instance of Korra.
      * @param {string} token - The token
      * @param {TaihouOptions & KorraOptions} options - The options
-     * @param {import("axios").AxiosInstance} axios - The axios instance
+     * @param {{ [header: string]: string }} defaultHeaders - The default headers
      * @memberof Korra
      */
-    constructor(token: string, options: TaihouOptions & KorraOptions, axios: import("axios").AxiosInstance);
+    constructor(token: string, options: TaihouOptions & KorraOptions, defaultHeaders: { [header: string]: string });
     /**
      * The token given in the constructor of Taihou, formatted according to whether it is a wolke token or not
      * @type {string}

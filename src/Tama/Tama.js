@@ -6,7 +6,6 @@ const Collection = require('../Collection');
 
 /**
  * @typedef {import('../../index.js').TaihouOptions} TaihouOptions
- * @typedef {import('axios').AxiosInstance} Axios
  */
 
 /**
@@ -114,9 +113,9 @@ class Tama extends Base {
     /**
      * @param {string} token - The token
      * @param {TaihouOptions & TamaOptions} options - The options for this instance
-     * @param {Axios} axios - The axios instance
+     * @param {{ [header: string]: string }} defaultHeaders - The default headers
      */
-    constructor(token, options, axios) {
+    constructor(token, options, defaultHeaders) {
         super(options);
         /**
          * The token given in the constructor of Taihou, formatted according to whether it is a wolke token or not
@@ -133,7 +132,7 @@ class Tama extends Base {
         if (typeof this.options.useCache === 'undefined') {
             this.options.useCache = true;
         }
-        this.axios = axios;
+        this.defaultHeaders = defaultHeaders;
         /**
          * The settings cache
          * @type {Collection<string, SettingResponse>}
@@ -171,7 +170,7 @@ class Tama extends Base {
         options = Object.assign({ ...this.options
         }, options);
         return this._status(`${options.baseURL}${constants.endpoints.GET_TAMA_STATUS}`, options)
-            .then(res => res.request.res.statusCode === 200 ? true : false);
+            .then(res => res.status === 200 ? true : false);
     }
 
     /**

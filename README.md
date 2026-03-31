@@ -62,7 +62,7 @@ This patch fixes the methods broken by patch 2.0.4
 
 This patch fixes a security issue within axios by bumping the required axios version from `0.18.1` to `0.21.1`.
 
-### Important Security Patch 2.0.3  
+### Important Security Patch 2.0.3
 
 > 2.0.2 => 2.0.3
 
@@ -74,7 +74,7 @@ This patch fixes a security issue within axios by bumping the required axios ver
 
 This update optimize a bit the internal code documentation and document the responses of all methods, which should make any code editor that supports JSDoc able to provide decent Intellisense.
 
-The reason why this is a major update is because of the potentially breaking rework of error handling, rejected/thrown errors are no longer instances of the `TaihouError` class, but instances of Node.js's Error class. Errors that are directly originating from the request sent to the weeb.sh servers are following [Axios's error scheme](https://www.npmjs.com/package/axios#handling-errors)
+The reason why this is a major update is because of the potentially breaking rework of error handling, rejected/thrown errors are no longer instances of the `TaihouError` class, but instances of Node.js's Error class. Errors that are directly originating from the request sent to the weeb.sh servers have a `response` property containing `{ status, data }` with the HTTP status code and parsed response body
 
 ## Usage 
 
@@ -1259,7 +1259,7 @@ In most cases the sequential mode is more suited, which is why it's the default,
 
 ### Error handling
 
-Malformed requests errors are instances of Node.js's Error class while errors that are directly originating from the request sent to the weeb.sh servers are following [Axios's error scheme](https://www.npmjs.com/package/axios#handling-errors)
+Malformed requests errors are instances of Node.js's Error class while errors that are directly originating from the request sent to the weeb.sh servers have a `response` property containing `{ status, data }` with the HTTP status code and parsed response body
 
 ### Tama caching behavior
 

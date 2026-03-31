@@ -1,7 +1,6 @@
 export = Tama;
 /**
  * @typedef {import('../../index.js').TaihouOptions} TaihouOptions
- * @typedef {import('axios').AxiosInstance} Axios
  */
 /**
  * @typedef TamaOptions
@@ -94,9 +93,9 @@ declare class Tama extends Base {
     /**
      * @param {string} token - The token
      * @param {TaihouOptions & TamaOptions} options - The options for this instance
-     * @param {Axios} axios - The axios instance
+     * @param {{ [header: string]: string }} defaultHeaders - The default headers
      */
-    constructor(token: string, options: TaihouOptions & TamaOptions, axios: Axios);
+    constructor(token: string, options: TaihouOptions & TamaOptions, defaultHeaders: { [header: string]: string });
     /**
      * The token given in the constructor of Taihou, formatted according to whether it is a wolke token or not
      * @type {string}
@@ -246,7 +245,7 @@ declare class Tama extends Base {
     deleteSubSetting(deleteOptions: GetOrDeleteSubSettingOptions, options?: RequestOptions): Promise<DeletedSubSetting>;
 }
 declare namespace Tama {
-    export { TaihouOptions, Axios, TamaOptions, TamaRequestOptions, RequestOptions, CreateOrUpdateOptions, ListSubSettingsOptions, GetOrDeleteSubSettingOptions, CreateOrUpdateSubSettingOptions, SubSetting, Setting, DeletedSubSetting, DeleteSettingResponse, SettingResponse, SubSettingResponse, SubSettingsList };
+    export { TaihouOptions, TamaOptions, TamaRequestOptions, RequestOptions, CreateOrUpdateOptions, ListSubSettingsOptions, GetOrDeleteSubSettingOptions, CreateOrUpdateSubSettingOptions, SubSetting, Setting, DeletedSubSetting, DeleteSettingResponse, SettingResponse, SubSettingResponse, SubSettingsList };
 }
 import Base = require("../Base");
 type TamaOptions = {
@@ -400,7 +399,6 @@ type DeletedSubSetting = {
      */
     subsetting: SubSetting;
 };
-type Axios = import('axios').AxiosInstance;
 type TamaRequestOptions = {
     /**
      * - Only apply per-request, time in milliseconds before the next request in the queue should be executed. Is ignored if burst mode is enabled
